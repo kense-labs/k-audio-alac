@@ -2,7 +2,7 @@
   "scope": "纯 K Apple Lossless (ALAC) 魔数配置块校验器，验证帧长(<=16384)、位深(16/20/24/32)与声道(1..8)并计算解码帧字节。",
   "domain": "帧长、位深(8/16/24)、声道数与采样率共 24 组 ALAC 验证。",
   "mutant": [
-    "    if !core::valid_alac_depth(req.bit_depth) {",
+    "    if !audio_alac_core::valid_alac_depth(req.bit_depth) {",
     "    if req.bit_depth <= 0 {"
   ]
 }

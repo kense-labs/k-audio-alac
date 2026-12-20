@@ -1,7 +1,7 @@
 namespace audio_alac;
 
 import std;
-import .internal.core;
+import .internal.audio_alac_core;
 
 struct AlacCookie {
     frame_length: i64 = 4096,
@@ -28,7 +28,7 @@ fn decode_apple(req: AlacCookie&) -> AlacFrameInfo {
     if req.frame_length <= 0 || req.frame_length > 16384 {
         return AlacFrameInfo { ok: false, rc: 1, .. };
     }
-    if !core::valid_alac_depth(req.bit_depth) {
+    if !audio_alac_core::valid_alac_depth(req.bit_depth) {
         return AlacFrameInfo { ok: false, rc: 2, .. };
     }
     if req.channels < 1 || req.channels > 8 || req.sample_rate <= 0 {
