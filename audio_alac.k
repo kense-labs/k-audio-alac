@@ -16,7 +16,7 @@ struct AlacFrameInfo {
     frame_pcm_bytes: i64  = 0,
 }
 
-fn alac_diagnostic(rc: i64) -> const u8[:] {
+inline fn alac_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_alac_frame_length"; }
     if rc == 2 { return "unsupported_alac_bit_depth"; }
@@ -24,7 +24,7 @@ fn alac_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn decode_apple(req: AlacCookie&) -> AlacFrameInfo {
+inline fn decode_apple(req: AlacCookie&) -> AlacFrameInfo {
     if req.frame_length <= 0 || req.frame_length > 16384 {
         return AlacFrameInfo { ok: false, rc: 1, .. };
     }
